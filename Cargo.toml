@@ -1,0 +1,30 @@
+[package]
+name = "dj_app"
+version = "0.1.0"
+edition = "2021"
+description = "Ultra-fast DJ application with visual displays"
+
+[dependencies]
+eframe = "0.29"
+egui = "0.29"
+egui_plot = "0.29"
+cpal = "0.15"
+rustfft = "6.2"
+symphonia = { version = "0.5", features = ["mp3", "wav", "flac", "aac"] }
+ringbuf = "0.4"
+hound = "3.5"
+crossbeam = "0.8"
+parking_lot = "0.12"
+serde = { version = "1.0", features = ["derive"] }
+rfd = "0.15"
+bytemuck = "1.19"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[profile.release.package."*"]
+opt-level = 3
